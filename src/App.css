@@ -1,60 +1,72 @@
-/* ==== App Layout ==== */
-.navbar {
+/* ==========================================
+   🧭 Top Navigation Bar
+   ========================================== */
+/* 'fixed' keeps the menu pinned at the top even when you scroll down */
+.top-navigation {
   position: fixed;
   top: 0;
   width: 100%;
   padding: 1.5rem 0;
   background: rgba(13, 13, 13, 0.9);
+  /* This creates the beautiful frosted glass Apple-like blur effect */
   backdrop-filter: blur(10px);
-  z-index: 1000;
+  z-index: 1000; /* High z-index ensures it always floats ABOVE other items */
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.nav-content {
-  display: flex;
+.navigation-content {
+  display: flex; /* Flexbox aligns the logo to the left and links to the right */
   justify-content: space-between;
   align-items: center;
 }
 
-.nav-logo h1 {
+.navigation-logo h1 {
   font-size: 1.8rem;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
-.nav-links {
+.navigation-links {
   display: flex;
-  gap: 2rem;
+  gap: 2rem; /* Creates 2rem of empty breathing space between each link */
 }
 
-.nav-links a {
+/* Base style for the clickable links */
+.navigation-links a {
   font-weight: 600;
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--color-text-primary);
+  /* The transition makes the hover color change smoothly instead of instantly */
   transition: color var(--transition-fast);
 }
 
-.nav-links a:hover {
-  color: var(--color-accent);
+/* What happens when a mouse pointer rests exactly over a link */
+.navigation-links a:hover {
+  color: var(--color-accent); /* Turns it lime-green */
 }
 
-/* ==== Hero Section ==== */
-.hero {
-  min-height: 100vh;
+/* ==========================================
+   🏠 Frontpage Header (The Hero area)
+   ========================================== */
+.frontpage-header {
+  min-height: 100vh; /* Demands this area takes up exactly 100% of the screen height */
   display: flex;
   align-items: center;
   position: relative;
-  padding-top: 80px; /* offset for navbar */
-  background: linear-gradient(to bottom, rgba(13, 13, 13, 0.3), rgba(13, 13, 13, 1)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=2074') center/cover;
+  padding-top: 80px; /* Offsets the content so the Top Navbar doesn't cover it */
+  
+  /* We stack a translucent black linear-gradient directly on top of the Unsplash background image */
+  background: linear-gradient(to bottom, rgba(13, 13, 13, 0.3), rgba(13, 13, 13, 1)), 
+              url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=2074') center/cover;
 }
 
-.hero-content {
-  max-width: 800px;
+.header-content {
+  max-width: 800px; /* Prevents the text from stretching too wide on massive gaming monitors */
 }
 
-.hero-subtitle {
+.header-small-text {
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--color-accent);
@@ -64,27 +76,28 @@
   display: block;
 }
 
-.hero-title {
+.header-main-title {
   font-size: 4.5rem;
   font-weight: 900;
   margin-bottom: 1.5rem;
 }
 
-.hero-desc {
+.header-description {
   font-size: 1.2rem;
   color: var(--color-text-secondary);
   margin-bottom: 2.5rem;
   max-width: 600px;
 }
 
-.btn-primary {
+/* The primary call to action button (Bestil Tid) */
+.main-action-button {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   background-color: var(--color-accent);
   color: #000;
   padding: 1rem 2rem;
-  border-radius: 50px;
+  border-radius: 50px; /* 50px makes the corners perfectly round like a pill */
   font-weight: 700;
   font-size: 1.1rem;
   text-transform: uppercase;
@@ -93,25 +106,30 @@
   box-shadow: 0 4px 20px rgba(140, 198, 63, 0.3);
 }
 
-.btn-primary:hover {
+.main-action-button:hover {
   background-color: var(--color-accent-hover);
+  /* translateY(-3px) physically moves the button "up" on the screen giving a 3D pop effect */
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(140, 198, 63, 0.5);
 }
 
-/* ==== Services Section ==== */
-.services-section {
+/* ==========================================
+   💰 Prices Section
+   ========================================== */
+.prices-section {
   background-color: var(--color-bg);
 }
 
-.services-grid {
+/* This is a powerful CSS Grid. 'auto-fit' means the browser mathematically
+   calculates how many cards fit side-by-side depending on the phone/desktop size! */
+.prices-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
   margin-bottom: 3rem;
 }
 
-.service-card {
+.price-card {
   background: var(--color-surface);
   padding: 2.5rem 2rem;
   border-radius: 16px;
@@ -122,85 +140,101 @@
   align-items: center;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: hidden; /* Stops internal elements from leaking out of the rounded corners */
 }
 
-.service-card::before {
+/* This ::before creates the hidden green line at the top of the card */
+.price-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 4px;
   background: var(--color-accent);
-  transform: scaleX(0);
+  transform: scaleX(0); /* Size is zero by default, so it is invisible */
   transition: transform var(--transition-normal);
   transform-origin: left;
 }
 
-.service-card:hover {
+.price-card:hover {
   transform: translateY(-10px);
   background: var(--color-surface-light);
   box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
-.service-card:hover::before {
+/* When the card is hovered, the green line scales up to 1 (full size) */
+.price-card:hover::before {
   transform: scaleX(1);
 }
 
-.service-title {
+.card-title {
   font-size: 1.6rem;
   margin-bottom: 0.5rem;
 }
 
-.service-desc {
+.card-description {
   color: var(--color-text-secondary);
   font-size: 0.95rem;
   margin-bottom: 1.5rem;
 }
 
-.service-price {
+/* margin-top: auto pushes the price text straight down to the bottom no matter how big the description gets */
+.card-price {
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
   color: var(--color-accent);
-  margin-top: auto;
+  margin-top: auto; 
 }
 
-/* ==== About Section ==== */
-.about-section {
+/* Global Section Heading Style */
+.section-heading {
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+/* Target only the <span> tag inside the exact heading to color it lime green */
+.section-heading span {
+  color: var(--color-accent);
+}
+
+/* ==========================================
+   👤 About Us (Who Are We) Section
+   ========================================== */
+.who-are-we-section {
   background-color: var(--color-surface);
   padding: 6rem 0;
 }
 
-.about-text-center {
+.about-text-box {
   max-width: 800px;
+  /* margin: 0 auto perfectly centers this box in the middle of standard wide screens */
   margin: 0 auto 4rem auto;
   text-align: center;
 }
 
-.about-text-center h2 {
+.about-text-box h2 {
   font-size: 3rem;
   margin-bottom: 1.5rem;
 }
 
-.about-text-center p.lead-text {
+.about-text-box .primary-text {
   font-size: 1.15rem;
   color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
 
-.about-text-center p {
+.about-text-box .secondary-text {
   color: var(--color-text-secondary);
   font-size: 1.05rem;
   margin-bottom: 1rem;
 }
 
-.stat-center {
+.establishment-year-box {
   margin-top: 2rem;
 }
 
-.stat-center h4 {
+.establishment-year-box h4 {
   font-size: 3rem;
   color: var(--color-accent);
   font-family: var(--font-heading);
@@ -208,7 +242,7 @@
   margin-bottom: 0.2rem;
 }
 
-.stat-center p {
+.establishment-year-box p {
   text-transform: uppercase;
   font-size: 0.85rem;
   letter-spacing: 2px;
@@ -216,121 +250,140 @@
   margin-bottom: 0;
 }
 
-.about-gallery-wrapper {
-  overflow: hidden;
+/* --- Infinite Image Slider Mechanics --- */
+.gallery-scrolling-wrapper {
+  overflow: hidden; /* Hides the pictures that slide off the edge of the screen */
   width: 100%;
   position: relative;
-  /* Add a gradient fade on the edges for a smooth entrance/exit */
+  /* This creates a "shadow fade" on the left and right edges so pictures disappear smoothly */
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-.about-gallery-track {
+.gallery-infinite-track {
   display: flex;
   gap: 1.5rem;
-  width: max-content;
-  animation: scrollTrack 30s linear infinite;
-  padding: 1rem 0; /* space for box shadows */
+  width: max-content; /* Allows track to grow as long as it needs for all images */
+  /* Runs the keyframe animation created below over exactly 30 seconds repeatedly */
+  animation: scrollTrack 30s linear infinite; 
+  padding: 1rem 0; 
 }
 
-.about-gallery-track:hover {
+/* This is exceptionally clever: if a user places their mouse anywhere on the moving pictures, the animation completely pauses so they can study the haircut! */
+.gallery-infinite-track:hover {
   animation-play-state: paused;
 }
 
 @keyframes scrollTrack {
   to {
-    /* Translate exactly half the track length to loop seamlessly */
+    /* Physically moves the entire track exactly half its total width to the left. 
+       Because we duplicated the image array in JS, half the width matches flawlessly! */
     transform: translateX(calc(-50% - 0.75rem));
   }
 }
 
-.gallery-item {
+.gallery-picture-box {
   width: 260px;
   flex-shrink: 0;
   position: relative;
   border-radius: 12px;
   overflow: hidden;
+  /* This prevents having to resize images. It forces 4 units width by 5 units height (like Instagram portraits) automatically! */
   aspect-ratio: 4/5;
   box-shadow: 0 10px 20px rgba(0,0,0,0.3);
 }
 
-.gallery-item img {
+.gallery-picture-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* Guarantees the image covers the 4/5 portrait ratio without squeezing perfectly! */
   transition: transform 0.5s ease;
 }
 
-.gallery-item:hover img {
-  transform: scale(1.08);
+/* Adds a beautiful slight zoom-in effect to the image whenever someone hovers over it */
+.gallery-picture-box:hover img {
+  transform: scale(1.08); 
 }
 
-/* ==== Contact & Location ==== */
-.contact-section {
+/* ==========================================
+   📍 Booking & Contact Info
+   ========================================== */
+.booking-container-section {
   background-color: var(--color-bg);
 }
 
-.contact-grid {
+.find-us-section {
+  background-color: var(--color-bg);
+}
+
+.contact-layout-split {
   display: grid;
+  /* Splits the grid: Left side gets 1 scale unit, Right side (Map) gets 2 scale units! */
   grid-template-columns: 1fr 2fr;
   gap: 3rem;
 }
 
-.contact-info-card {
+.contact-details-box {
+  /* No specific sizing needed; handled by the Grid logic above! */
+}
+
+.information-card {
   background: var(--color-surface);
   padding: 3rem 2.5rem;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.info-item {
+.information-row {
   display: flex;
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.info-item:last-child {
+.information-row:last-child {
   margin-bottom: 0;
 }
 
-.info-icon {
+.icon-circle {
   font-size: 1.5rem;
   color: var(--color-accent);
   background: rgba(140, 198, 63, 0.1);
   width: 50px;
   height: 50px;
-  border-radius: 50%;
+  border-radius: 50%; /* 50% turns a perfect square into a perfect circle */
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.info-text h4 {
+.text-content h4 {
   font-size: 1.1rem;
   margin-bottom: 0.25rem;
 }
 
-.info-text p {
+.text-content p {
   color: var(--color-text-secondary);
-  white-space: pre-line;
+  white-space: pre-line; /* Automatically observes standard keyboard line-breaks ("Enter" keys) */
 }
 
-.map-container {
+.google-map-box {
   border-radius: 16px;
   overflow: hidden;
   height: 100%;
   min-height: 400px;
 }
 
-.map-container iframe {
+.google-map-box iframe {
   width: 100%;
   height: 100%;
   border: none;
 }
 
-/* ==== Footer ==== */
-.footer {
+/* ==========================================
+   🏁 Website Footer
+   ========================================== */
+.website-footer {
   background: var(--color-surface);
   padding: 3rem 0;
   text-align: center;
@@ -344,24 +397,29 @@
   margin-bottom: 1rem;
 }
 
-.footer p {
+.website-footer p {
   color: var(--color-text-secondary);
 }
 
-/* ==== Responsive ==== */
+/* ==========================================
+   📱 Mobile Responsive Instructions
+   ========================================== */
+/* These rules ONLY activate if the user's screen is 900 pixels or smaller (like iPads) */
 @media (max-width: 900px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
+  .contact-layout-split {
+    grid-template-columns: 1fr; /* Stacks the map under the text on smaller screens */
     gap: 3rem;
   }
   
-  .hero-title {
+  .header-main-title {
     font-size: 3.5rem;
   }
 }
 
+/* These rules ONLY activate on standard Mobile Phone sizes (768px or smaller) */
 @media (max-width: 768px) {
-  .nav-links {
+  /* We completely redesign the top menu to become an "App-Like" Bottom sticky bar automatically! */
+  .navigation-links {
     position: fixed;
     bottom: 0;
     left: 0;
@@ -373,23 +431,25 @@
     border-top: 1px solid rgba(255,255,255,0.1);
     justify-content: space-evenly;
     gap: 0;
-    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5); /* Throws a black shadow pointing upwards */
   }
 
-  .nav-links a {
+  /* Shrinks the buttons slightly so all 4 fit on narrow iPhone screens perfectly */
+  .navigation-links a {
     font-size: 0.75rem;
     padding: 0.5rem;
   }
   
-  .footer {
+  /* Adds extra padding beneath the footer so our new sticky-bar doesn't accidentally block the copyright text */
+  .website-footer {
     padding-bottom: 6rem;
   }
   
-  .hero-title {
+  .header-main-title {
     font-size: 2.8rem;
   }
   
-  .section-title {
-    font-size: 2rem;
+  .section-heading {
+    font-size: 2rem; /* Shrinks huge titles to fit the phone naturally */
   }
 }

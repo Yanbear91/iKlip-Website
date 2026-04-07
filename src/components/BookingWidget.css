@@ -1,148 +1,193 @@
-/* Booking Widget CSS */
-
-.booking-widget-container {
-  background-color: var(--color-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  padding: 2.5rem;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+/* ==========================================
+   📅 Booking Widget CSS File
+   ========================================== */
+/* The main external container holding the entire widget */
+.booking-form-box {
+  background: var(--color-surface); /* Pulls the dark grey surface color from our master variable list in index.css */
+  padding: 3rem 2.5rem;
+  border-radius: 16px; /* Smooth, rounded Apple-like corners */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* Very subtle white line to give a 3D separation effect */
   max-width: 600px;
-  margin: 0 auto;
+  margin: 0 auto; /* Auto margin on the X-axis flawlessly centers the block on any screen */
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4); /* Gives the illusion that the box floats slightly above the screen */
 }
 
-.booking-title {
-  font-family: var(--font-heading);
+.booking-main-title {
   font-size: 2.2rem;
-  color: var(--color-text-primary);
   margin-bottom: 0.5rem;
   text-align: center;
+  color: #fff;
 }
 
-.booking-subtitle {
-  color: var(--color-text-secondary);
+.booking-instructions {
   text-align: center;
-  margin-bottom: 2rem;
+  color: var(--color-text-secondary);
   font-size: 0.95rem;
+  margin-bottom: 2rem;
 }
 
-.booking-form {
+/* We use Flexbox here because forms natively want to stack things left-to-right. 
+   'column' forces the input fields to stack perfectly dead-vertical, exactly what we want! */
+.booking-input-layout {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.5rem; /* Forces 1.5 units of breathing space between the Calendar, Tids, and Name inputs */
 }
 
-.form-group {
+.input-field-group {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.form-group label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--color-accent);
+.input-field-group label {
   font-weight: 600;
-}
-
-.booking-input {
-  background-color: var(--color-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1rem;
-  border-radius: 8px;
+  font-size: 0.9rem;
   color: var(--color-text-primary);
-  font-family: var(--font-primary);
+  display: flex;
+  align-items: center; /* Ensures the little React-Icon vertically aligns cleanly with the text */
+  gap: 0.5rem;
+}
+
+/* Universal Input Styler for Date Picker and Text Input */
+.modern-text-input {
+  background: var(--color-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Slightly more visible border than the outer box */
+  color: white;
+  padding: 1rem;
+  border-radius: 8px; /* Sharper radius here than the main box */
   font-size: 1rem;
-  transition: border var(--transition-fast);
+  font-family: inherit; /* Copies whichever awesome font index.css uses */
+  transition: border-color var(--transition-fast);
 }
 
-.booking-input:focus {
+/* This is called the 'Focus' state. It's when a user actually clicks inside the input box to type. 
+   We light up the border lime green so the user knows "Hey, you're typing right here!" */
+.modern-text-input:focus {
+  outline: none; /* Kills the ugly default blue browser glow */
   border-color: var(--color-accent);
-  outline: none;
 }
 
-/* Fix for date picker icon on modern browsers */
-::-webkit-calendar-picker-indicator {
-  filter: invert(1);
+/* Specifically for hiding Chrome's ugly white calendar popup icon and styling it natively */
+.modern-text-input::-webkit-calendar-picker-indicator {
+  filter: invert(1); /* Hack: The default icon is black. Filter Invert(1) literally forces it to turn pure white so it shows up on dark mode! */
   cursor: pointer;
 }
 
-.time-slots-grid {
+/* ==========================================
+   🧮 Time Buttons Grid Layout
+   ========================================== */
+.available-times-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  /* Mathematically divides the space so each button is at least 80px wide. 
+     If there's lots of room, they stretch to fill whatever space is ('1fr') equally! */
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   gap: 0.75rem;
-  max-height: 250px;
+  /* We limit the height because if its Saturday there might be 30 slots. 
+     This creates an internal scrolling window just for the buttons, saving screen space. */
+  max-height: 250px; 
   overflow-y: auto;
-  padding-right: 0.5rem;
+  padding-right: 5px; /* Tiny bit of space so the scroll bar doesn't touch the buttons right edge */
 }
 
-.time-slots-grid::-webkit-scrollbar {
+/* Customizes that internal scrollbar on browsers so it fits the dark mode theme */
+.available-times-grid::-webkit-scrollbar {
   width: 6px;
 }
-.time-slots-grid::-webkit-scrollbar-track {
-  background: rgba(255,255,255,0.05);
-  border-radius: 4px;
+.available-times-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
 }
-.time-slots-grid::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 4px;
+.available-times-grid::-webkit-scrollbar-thumb {
+  background: rgba(140, 198, 63, 0.3); /* Our lime green color, heavily muted as a scrollbar */
+  border-radius: 10px;
 }
 
-.time-slot-btn {
-  background-color: var(--color-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.time-button {
+  background: var(--color-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle dark border */
   color: var(--color-text-primary);
   padding: 0.75rem 0.5rem;
   border-radius: 8px;
+  cursor: pointer;
   font-weight: 600;
-  transition: all var(--transition-fast);
-  font-size: 0.95rem;
+  transition: all 0.2s ease; /* Fast animation when hovered */
 }
 
-.time-slot-btn:hover {
+.time-button:hover {
   border-color: var(--color-accent);
-  background-color: rgba(140, 198, 63, 0.1);
+  color: var(--color-accent); /* Lights up lime-green on hover */
 }
 
-.time-slot-btn.active {
-  background-color: var(--color-accent);
+/* This targets the exact button the user decides to click on. */
+.time-button.clicked-active {
+  background: var(--color-accent);
   color: #000;
   border-color: var(--color-accent);
+  font-weight: 800; /* Bolder font weight ensures the active button is unmissable */
 }
 
-.closed-notice {
-  background: rgba(255, 0, 0, 0.1);
-  color: #ff4d4d;
+.sunday-closed-warning {
   padding: 1rem;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.2);
+  color: #ff6b6b; /* Soft pastel red color denoting danger/closure */
   border-radius: 8px;
   text-align: center;
   font-weight: 600;
+  font-size: 0.95rem;
 }
 
-.w-full {
-  width: 100%;
-  justify-content: center;
-}
-
-.booking-submit {
+/* The massive Green WhatsApp button */
+.whatsapp-launch-button {
+  width: 100%; /* Stretches the button completely across the flex column */
+  justify-content: center; /* Centers the actual text in the middle of that wide stretch */
   margin-top: 1rem;
 }
 
-.booking-submit:disabled {
-  opacity: 0.5;
+/* 'Disabled' occurs when React blocks the 'Submit' capability because Name or Time are missing. */
+.whatsapp-launch-button:disabled {
+  opacity: 0.5; /* Makes it 50% see-through */
   cursor: not-allowed;
-  transform: none !important;
+  transform: none !important; /* Forces the hover animation to shut off so they know it's dead */
   box-shadow: none !important;
 }
 
-.fade-in {
-  animation: fadeInDown 0.3s ease forwards;
+/* ==========================================
+   ✨ Beautiful Fade-In Animation Rules
+   ========================================== */
+/* We tie this directly to the new fields that pop up (like the Time selector and the Name Field) */
+.sleek-fade-in-animation {
+  /* This says: "Use the custom 'fadeInUp' keyframe logic defined directly beneath this, 
+     run it over exactly 0.4 seconds, and use standard ease timing" */
+  animation: fadeInUp 0.4s ease forwards;
 }
 
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* True CSS Magic: This is the raw keyframe definition for 'fadeInUp'.
+   0% represents exactly when the Time Block realizes it needs to exist.
+   100% represents half a second later! */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px); /* Starts pushed physically 10 pixels downwards and totally invisible */
+  }
+  100% {
+    opacity: 1; /* Ends up fully solid */
+    transform: translateY(0); /* Ends up back at its proper physical location */
+  }
+}
+
+/* ==========================================
+   📱 Mobile Overrides
+   ========================================== */
+/* Same logic as App.css: If someone is playing on an iPad or iPhone, loosen the box sizes up! */
+@media (max-width: 768px) {
+  .booking-form-box {
+    padding: 2rem 1.5rem;
+  }
+  
+  .available-times-grid {
+    /* Auto-fill calculation means we can fit slightly larger 75px buttons comfortably on narrow iPhone edges */
+    grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+  }
 }
