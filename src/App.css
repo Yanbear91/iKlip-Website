@@ -362,7 +362,27 @@
 
 @media (max-width: 768px) {
   .nav-links {
-    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 0;
+    background: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    justify-content: space-evenly;
+    gap: 0;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+  }
+  
+  .footer {
+    padding-bottom: 6rem;
   }
   
   .hero-title {
