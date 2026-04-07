@@ -43,6 +43,7 @@ function App() {
             </a>
           </div>
           <div className="nav-links">
+            <a href="#booking" style={{ color: 'var(--color-accent)', fontWeight: 800 }}>Bestil Tid</a>
             <a href="#services">Priser</a>
             <a href="#about">Om Os</a>
             <a href="#contact">Find Os</a>
